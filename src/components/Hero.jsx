@@ -2,42 +2,42 @@ function Hero() {
   return (
     <section className="section hero">
       
-      <div className="container hero-container">
+      <div className="container about-hero">
         
         {/* Left */}
-        <div className="hero-left">
+        <div className="about-hero-content">
           <h1>
             Discover Your Dream Property with Estatein
           </h1>
 
           <p>
-            Your journey to finding the perfect property begins here.
+            Your journey to finding the perfect property begins here. Explore our listings to find the home that matches your dreams.
           </p>
 
-          <div className="hero-buttons">
+          <div className="hero-buttons" style={{ display: 'flex', gap: '15px', marginBottom: '40px' }}>
             <button className="secondary-btn">Learn More</button>
             <button className="primary-btn">Browse Properties</button>
           </div>
 
           <div className="hero-stats">
-            <div>
-              <h3>200+</h3>
+            <div className="stat">
+              <h2>200+</h2>
               <p>Happy Customers</p>
             </div>
-            <div>
-              <h3>10k+</h3>
-              <p>Properties</p>
+            <div className="stat">
+              <h2>10k+</h2>
+              <p>Properties For Clients</p>
             </div>
-            <div>
-              <h3>16+</h3>
-              <p>Years Experience</p>
+            <div className="stat">
+              <h2>16+</h2>
+              <p>Years of Experience</p>
             </div>
           </div>
         </div>
 
         {/* Right */}
-        <div className="hero-right">
-          <img src="https://via.placeholder.com/350x400" alt="building" />
+        <div className="about-hero-image">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Building" />
         </div>
 
       </div>

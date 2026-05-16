@@ -1,36 +1,24 @@
-function Navbar() {
+function Navbar({ currentPage }) {
   return (
-    <nav style={{
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      flexWrap: "wrap",
-      gap: "10px"
-      marginTop: "5px"
-    }}>
-      
-      {/* Logo */}
-      <h2>Estatein</h2>
-
-      {/* Menu */}
-     <div style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
-        <span>Home</span>
-        <span>About Us</span>
-        <span>Properties</span>
-        <span>Services</span>
+    <nav className="navbar container">
+      <div className="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="12" fill="#703BF7"/>
+          <path d="M7 15.5V8.5L12 5L17 8.5V15.5L12 19L7 15.5Z" fill="white"/>
+        </svg>
+        Estatein
       </div>
 
-      {/* Button */}
-      <button style={{
-        padding: "10px 20px",
-        backgroundColor: "#7B5CFA",
-        border: "none",
-        borderRadius: "6px",
-        color: "white"
-      }}>
+      <div className="nav-links">
+        <a href="#home" className={currentPage === "home" ? "active" : ""}>Home</a>
+        <a href="#about" className={currentPage === "about" ? "active" : ""}>About Us</a>
+        <a href="#properties" className={currentPage === "properties" ? "active" : ""}>Properties</a>
+        <a href="#services" className={currentPage === "services" ? "active" : ""}>Services</a>
+      </div>
+
+      <button className="primary-btn">
         Contact Us
       </button>
-
     </nav>
   );
 }

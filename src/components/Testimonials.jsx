@@ -1,46 +1,60 @@
 function Testimonials() {
+  const testimonials = [
+    {
+      id: 1,
+      name: "Wade Warren",
+      location: "USA, California",
+      text: "Exceptional Service! Our experience with Estatein was outstanding. Their team's dedication and professionalism made finding our dream home a breeze. Highly recommended!",
+      rating: 5
+    },
+    {
+      id: 2,
+      name: "Emelie Thomson",
+      location: "USA, Florida",
+      text: "Efficient and Reliable. Estatein provided us with top-notch service. They understood our needs and found us the perfect property. We are very happy with our new home!",
+      rating: 5
+    },
+    {
+      id: 3,
+      name: "John Mans",
+      location: "USA, Nevada",
+      text: "Trusted Advisors. The Estatein team guided us through the entire process with expertise and patience. We felt confident every step of the way.",
+      rating: 5
+    }
+  ];
+
   return (
-    <section style={{
-      padding: "40px",
-      backgroundColor: "#0B0B0F",
-      color: "white"
-    }}>
-
-      <h2 style={{ marginBottom: "20px" }}>
-        What Our Clients Say
-      </h2>
-
-     <div className="testimonials-container" style={{ display: "flex", gap: "20px" }}>
-
-        <div style={cardStyle}>
-          <p>⭐⭐⭐⭐⭐</p>
-          <p>They helped me find my dream home quickly!</p>
-          <h4>- John Doe</h4>
+    <section className="testimonials-section container section">
+      <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <div>
+          <h2>What Our Clients Say</h2>
+          <p>Read the success stories and heartfelt testimonials from our valued clients. Discover why they chose Estatein for their real estate needs.</p>
         </div>
-
-        <div style={cardStyle}>
-          <p>⭐⭐⭐⭐⭐</p>
-          <p>Amazing service and great support.</p>
-          <h4>- Sarah Lee</h4>
-        </div>
-
-        <div style={cardStyle}>
-          <p>⭐⭐⭐⭐⭐</p>
-          <p>Highly recommend for property investments.</p>
-          <h4>- David Kim</h4>
-        </div>
-
+        <button className="secondary-btn">View All Testimonials</button>
       </div>
 
+      <div className="testimonials-grid">
+        {testimonials.map((test) => (
+          <div key={test.id} className="testimonial-card">
+            <div className="stars">
+              {"★".repeat(test.rating)}
+            </div>
+            <h4>{test.text.split(".")[0] + "."}</h4>
+            <p className="testimonial-text">{test.text}</p>
+            <div className="testimonial-author">
+              <div className="author-avatar">
+                {test.name.charAt(0)}
+              </div>
+              <div className="author-info">
+                <h5>{test.name}</h5>
+                <span>{test.location}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
-
-const cardStyle = {
-  flex: 1,
-  border: "1px solid #333",
-  borderRadius: "10px",
-  padding: "20px"
-};
 
 export default Testimonials;

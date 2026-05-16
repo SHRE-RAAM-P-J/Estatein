@@ -1,43 +1,69 @@
 function Footer() {
   return (
-    <footer style={{
-      padding: "40px",
-      backgroundColor: "#0B0B0F",
-      color: "white",
-      display: "flex",
-      justifyContent: "space-between",
-      flexWrap: "wrap"
-    }}>
+    <footer className="footer-section container">
+      <div className="footer-top section">
+        <div className="footer-brand">
+          <div className="logo" style={{ fontSize: '1.5rem', fontWeight: '600', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="24" height="24" rx="12" fill="#703BF7"/>
+              <path d="M7 15.5V8.5L12 5L17 8.5V15.5L12 19L7 15.5Z" fill="white"/>
+            </svg>
+            Estatein
+          </div>
+          <div className="subscribe-box" style={{ background: '#1A1A1A', padding: '15px', borderRadius: '12px', display: 'flex', gap: '10px' }}>
+            <input type="email" placeholder="Enter Your Email" style={{ background: 'transparent', border: 'none', color: 'white', outline: 'none', flex: 1 }} />
+            <button style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}>Send ↗</button>
+          </div>
+        </div>
 
-      {/* Left */}
-      <div>
-        <h3>Estatein</h3>
-        <p style={{ color: "#aaa" }}>
-          Your trusted real estate partner.
-        </p>
+        <div className="footer-links">
+          <div className="link-group">
+            <h4>Home</h4>
+            <a href="#">Hero Section</a>
+            <a href="#">Features</a>
+            <a href="#">Properties</a>
+            <a href="#">Testimonials</a>
+            <a href="#">FAQ's</a>
+          </div>
+
+          <div className="link-group">
+            <h4>About Us</h4>
+            <a href="#">Our Story</a>
+            <a href="#">Our Works</a>
+            <a href="#">How It Works</a>
+            <a href="#">Our Team</a>
+            <a href="#">Our Clients</a>
+          </div>
+
+          <div className="link-group">
+            <h4>Properties</h4>
+            <a href="#">Portfolio</a>
+            <a href="#">Categories</a>
+          </div>
+
+          <div className="link-group">
+            <h4>Services</h4>
+            <a href="#">Valuation Mastery</a>
+            <a href="#">Strategic Marketing</a>
+            <a href="#">Negotiation Wizardry</a>
+            <a href="#">Closing Success</a>
+            <a href="#">Property Management</a>
+          </div>
+        </div>
       </div>
 
-      {/* Right */}
-      <div style={{ display: "flex", gap: "40px" }}>
-        <div>
-          <h4>Home</h4>
-          <p>Hero Section</p>
-          <p>Features</p>
+      <div className="footer-bottom">
+        <div className="footer-legal">
+          <p>@2026 Estatein. All Rights Reserved.</p>
+          <a href="#">Terms & Conditions</a>
         </div>
-
-        <div>
-          <h4>About</h4>
-          <p>Our Story</p>
-          <p>Careers</p>
-        </div>
-
-        <div>
-          <h4>Contact</h4>
-          <p>Email</p>
-          <p>Phone</p>
+        <div className="footer-social">
+          <a href="#" className="social-icon">f</a>
+          <a href="#" className="social-icon">in</a>
+          <a href="#" className="social-icon">X</a>
+          <a href="#" className="social-icon">yt</a>
         </div>
       </div>
-
     </footer>
   );
 }
