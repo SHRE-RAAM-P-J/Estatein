@@ -1,39 +1,57 @@
+import { motion } from "framer-motion";
+
 function Features() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 80,
+        damping: 15
+      }
+    }
+  };
+
+  const features = [
+    "Find Your Dream Home",
+    "Unlock Property Value",
+    "Effortless Property Management",
+    "Smart Investments"
+  ];
+
   return (
-    <section style={{
-      display: "flex",
-      gap: "20px",
-      padding: "40px",
-      backgroundColor: "#0B0B0F",
-      color: "white"
-    }}>
-
-      <div style={cardStyle}>
-        <p>Find Your Dream Home</p>
-      </div>
-
-      <div style={cardStyle}>
-        <p>Unlock Property Value</p>
-      </div>
-
-      <div style={cardStyle}>
-        <p>Effortless Property Management</p>
-      </div>
-
-      <div style={cardStyle}>
-        <p>Smart Investments</p>
-      </div>
-
-    </section>
+    <motion.section 
+      className="features-section"
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-100px" }}
+    >
+      {features.map((feature, index) => (
+        <motion.div 
+          key={index}
+          className="feature-card"
+          variants={cardVariants}
+          whileHover={{ y: -8, scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <p>{feature}</p>
+        </motion.div>
+      ))}
+    </motion.section>
   );
 }
-
-const cardStyle = {
-  flex: 1,
-  padding: "30px",
-  border: "1px solid #333",
-  borderRadius: "10px",
-  textAlign: "center"
-};
 
 export default Features;

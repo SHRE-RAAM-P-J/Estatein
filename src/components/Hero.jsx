@@ -1,47 +1,154 @@
+import { motion } from "framer-motion";
+
 function Hero() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.15
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { type: "spring", stiffness: 100, damping: 20 } 
+    }
+  };
+
+  const statsContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.08,
+        delayChildren: 0.5
+      }
+    }
+  };
+
+  const statCardVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { type: "spring", stiffness: 120, damping: 18 } 
+    }
+  };
+
+  const imageBobbing = {
+    animate: {
+      y: [0, -10, 0],
+      transition: {
+        duration: 6,
+        ease: "easeInOut",
+        repeat: Infinity,
+        repeatType: "loop"
+      }
+    }
+  };
+
   return (
     <section className="section hero">
-      
       <div className="container about-hero">
         
-        {/* Left */}
-        <div className="about-hero-content">
-          <h1>
+        {/* Left Content */}
+        <motion.div 
+          className="about-hero-content"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.h1 variants={itemVariants}>
             Discover Your Dream Property with Estatein
-          </h1>
+          </motion.h1>
 
-          <p>
+          <motion.p variants={itemVariants}>
             Your journey to finding the perfect property begins here. Explore our listings to find the home that matches your dreams.
-          </p>
+          </motion.p>
 
-          <div className="hero-buttons" style={{ display: 'flex', gap: '15px', marginBottom: '40px' }}>
-            <button className="secondary-btn">Learn More</button>
-            <button className="primary-btn">Browse Properties</button>
-          </div>
+          <motion.div 
+            className="hero-buttons" 
+            variants={itemVariants}
+            style={{ display: 'flex', gap: '15px', marginBottom: '40px' }}
+          >
+            <motion.button 
+              className="secondary-btn"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+            >
+              Learn More
+            </motion.button>
+            <motion.button 
+              className="primary-btn"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+            >
+              Browse Properties
+            </motion.button>
+          </motion.div>
 
-          <div className="hero-stats">
-            <div className="stat">
+          <motion.div 
+            className="hero-stats"
+            variants={statsContainerVariants}
+          >
+            <motion.div 
+              className="stat" 
+              variants={statCardVariants}
+              whileHover={{ scale: 1.05, y: -4 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+            >
               <h2>200+</h2>
               <p>Happy Customers</p>
-            </div>
-            <div className="stat">
+            </motion.div>
+            <motion.div 
+              className="stat" 
+              variants={statCardVariants}
+              whileHover={{ scale: 1.05, y: -4 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+            >
               <h2>10k+</h2>
               <p>Properties For Clients</p>
-            </div>
-            <div className="stat">
+            </motion.div>
+            <motion.div 
+              className="stat" 
+              variants={statCardVariants}
+              whileHover={{ scale: 1.05, y: -4 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+            >
               <h2>16+</h2>
               <p>Years of Experience</p>
-            </div>
-          </div>
-        </div>
+            </motion.div>
+          </motion.div>
+        </motion.div>
 
-        {/* Right */}
-        <div className="about-hero-image">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Building" />
-        </div>
+        {/* Right Image */}
+        <motion.div 
+          className="about-hero-image"
+          initial={{ opacity: 0, x: 40, scale: 0.95 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ type: "spring", stiffness: 60, damping: 16, delay: 0.3 }}
+          style={{ overflow: "hidden", borderRadius: "12px" }}
+        >
+          <motion.img 
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+            alt="Modern Building"
+            variants={imageBobbing}
+            animate="animate"
+            whileHover={{ scale: 1.04 }}
+            transition={{ duration: 0.5 }}
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+        </motion.div>
 
       </div>
-
     </section>
   );
 }

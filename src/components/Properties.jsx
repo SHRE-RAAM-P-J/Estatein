@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 function Properties({ title = "Featured Properties", showHeader = true }) {
   const properties = [
     {
@@ -32,20 +34,75 @@ function Properties({ title = "Featured Properties", showHeader = true }) {
     }
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15
+      }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 85,
+        damping: 18
+      }
+    }
+  };
+
+  const headerVariants = {
+    hidden: { opacity: 0, y: -20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
+
   return (
     <div className={showHeader ? "properties-section container section" : "properties-grid"}>
       {showHeader && (
-        <div className="section-header">
+        <motion.div 
+          className="section-header"
+          variants={headerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
           <h2>{title}</h2>
           <p>Explore our handpicked selection of featured properties. Each listing offers a glimpse into exceptional homes and investments available through Estatein.</p>
-        </div>
+        </motion.div>
       )}
 
-      <div className="properties-container">
+      <motion.div 
+        className="properties-container"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+      >
         {properties.map(prop => (
-          <div key={prop.id} className="property-card">
+          <motion.div 
+            key={prop.id} 
+            className="property-card"
+            variants={cardVariants}
+            whileHover={{ y: -8 }}
+            transition={{ type: "spring", stiffness: 400, damping: 15 }}
+          >
             <div className="property-img">
-              <img src={prop.img} alt={prop.title} />
+              <div className="property-img-wrapper">
+                <img src={prop.img} alt={prop.title} />
+              </div>
             </div>
             <div className="property-content">
               <h3>{prop.title}</h3>
@@ -60,12 +117,19 @@ function Properties({ title = "Featured Properties", showHeader = true }) {
                   <span>Price</span>
                   <h4>{prop.price}</h4>
                 </div>
-                <button className="primary-btn">View Property</button>
+                <motion.button 
+                  className="primary-btn"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                >
+                  View Property
+                </motion.button>
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }
