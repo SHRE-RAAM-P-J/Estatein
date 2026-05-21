@@ -52,7 +52,7 @@ function FAQ() {
   };
 
   return (
-    <section className="faq-section container section">
+    <section id="faq" className="faq-section container section">
       <motion.div 
         className="section-header" 
         style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}

@@ -19,35 +19,35 @@ function Footer() {
         <div className="footer-links">
           <div className="link-group">
             <h4>Home</h4>
-            <a href="#">Hero Section</a>
-            <a href="#">Features</a>
-            <a href="#">Properties</a>
-            <a href="#">Testimonials</a>
-            <a href="#">FAQ's</a>
+            <a href="#hero">Hero Section</a>
+            <a href="#features">Features</a>
+            <a href="#properties-section">Properties</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#faq">FAQ's</a>
           </div>
 
           <div className="link-group">
             <h4>About Us</h4>
-            <a href="#">Our Story</a>
-            <a href="#">Our Works</a>
-            <a href="#">How It Works</a>
-            <a href="#">Our Team</a>
-            <a href="#">Our Clients</a>
+            <a href="#about">Our Story</a>
+            <a href="#achievements">Our Works</a>
+            <a href="#values">How It Works</a>
+            <a href="#achievements">Our Team</a>
+            <a href="#testimonials">Our Clients</a>
           </div>
 
           <div className="link-group">
             <h4>Properties</h4>
-            <a href="#">Portfolio</a>
-            <a href="#">Categories</a>
+            <a href="#properties">Portfolio</a>
+            <a href="#properties">Categories</a>
           </div>
 
           <div className="link-group">
             <h4>Services</h4>
-            <a href="#">Valuation Mastery</a>
-            <a href="#">Strategic Marketing</a>
-            <a href="#">Negotiation Wizardry</a>
-            <a href="#">Closing Success</a>
-            <a href="#">Property Management</a>
+            <a href="#services">Valuation Mastery</a>
+            <a href="#services">Strategic Marketing</a>
+            <a href="#services">Negotiation Wizardry</a>
+            <a href="#services">Closing Success</a>
+            <a href="#services">Property Management</a>
           </div>
         </div>
       </div>

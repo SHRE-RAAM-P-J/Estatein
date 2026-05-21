@@ -24,7 +24,7 @@ function PropertiesPage() {
   };
 
   return (
-    <div className="properties-page">
+    <div id="properties" className="properties-page">
       <section className="search-section container section">
         <motion.div 
           className="section-header"

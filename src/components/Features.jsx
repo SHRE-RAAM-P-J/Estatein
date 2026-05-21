@@ -33,6 +33,7 @@ function Features() {
 
   return (
     <motion.section 
+      id="features"
       className="features-section"
       variants={containerVariants}
       initial="hidden"

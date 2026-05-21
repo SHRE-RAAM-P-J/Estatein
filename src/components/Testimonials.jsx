@@ -58,7 +58,7 @@ function Testimonials() {
   };
 
   return (
-    <section className="testimonials-section container section">
+    <section id="testimonials" className="testimonials-section container section">
       <motion.div 
         className="section-header" 
         style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}

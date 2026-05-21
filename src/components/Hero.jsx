@@ -1,4 +1,39 @@
-import { motion } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import img1 from "../assets/images/img1.avif";
+
+function Counter({ value, suffix = "" }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  useEffect(() => {
+    if (isInView) {
+      let start = 0;
+      const end = parseInt(value, 10);
+      if (start === end) return;
+
+      const duration = 2.0; // 2 seconds
+      const totalSteps = 60;
+      const increment = end / totalSteps;
+      const stepTime = (duration * 1000) / totalSteps;
+
+      const timer = setInterval(() => {
+        start += increment;
+        if (start >= end) {
+          clearInterval(timer);
+          setCount(end);
+        } else {
+          setCount(Math.floor(start));
+        }
+      }, stepTime);
+
+      return () => clearInterval(timer);
+    }
+  }, [isInView, value]);
+
+  return <span ref={ref}>{count}{suffix}</span>;
+}
 
 function Hero() {
   const containerVariants = {
@@ -54,7 +89,7 @@ function Hero() {
   };
 
   return (
-    <section className="section hero">
+    <section id="hero" className="section hero">
       <div className="container about-hero">
         
         {/* Left Content */}
@@ -105,7 +140,7 @@ function Hero() {
               whileHover={{ scale: 1.05, y: -4 }}
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
             >
-              <h2>200+</h2>
+              <h2><Counter value="200" suffix="+" /></h2>
               <p>Happy Customers</p>
             </motion.div>
             <motion.div 
@@ -114,7 +149,7 @@ function Hero() {
               whileHover={{ scale: 1.05, y: -4 }}
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
             >
-              <h2>10k+</h2>
+              <h2><Counter value="10" suffix="k+" /></h2>
               <p>Properties For Clients</p>
             </motion.div>
             <motion.div 
@@ -123,7 +158,7 @@ function Hero() {
               whileHover={{ scale: 1.05, y: -4 }}
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
             >
-              <h2>16+</h2>
+              <h2><Counter value="16" suffix="+" /></h2>
               <p>Years of Experience</p>
             </motion.div>
           </motion.div>
@@ -138,7 +173,7 @@ function Hero() {
           style={{ overflow: "hidden", borderRadius: "12px" }}
         >
           <motion.img 
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+            src={img1} 
             alt="Modern Building"
             variants={imageBobbing}
             animate="animate"

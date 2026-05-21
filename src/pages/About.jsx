@@ -1,5 +1,40 @@
-import { motion } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import CTA from "../components/CTA";
+import img5 from "../assets/images/img5.avif";
+
+function Counter({ value, suffix = "" }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (isInView) {
+      let start = 0;
+      const end = parseInt(value, 10);
+      if (start === end) return;
+
+      const duration = 2.0; // 2 seconds
+      const totalSteps = 60;
+      const increment = end / totalSteps;
+      const stepTime = (duration * 1000) / totalSteps;
+
+      const timer = setInterval(() => {
+        start += increment;
+        if (start >= end) {
+          clearInterval(timer);
+          setCount(end);
+        } else {
+          setCount(Math.floor(start));
+        }
+      }, stepTime);
+
+      return () => clearInterval(timer);
+    }
+  }, [isInView, value]);
+
+  return <span ref={ref}>{count}{suffix}</span>;
+}
 
 function About() {
   const containerVariants = {
@@ -43,7 +78,7 @@ function About() {
 
   return (
     <div className="about-page">
-      <section className="about-hero container section">
+      <section id="story" className="about-hero container section">
         <motion.div 
           className="about-hero-content"
           variants={containerVariants}
@@ -59,7 +94,7 @@ function About() {
               whileHover={{ scale: 1.05, y: -4 }}
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
             >
-              <h2>200+</h2>
+              <h2><Counter value="200" suffix="+" /></h2>
               <p>Happy Customers</p>
             </motion.div>
             <motion.div 
@@ -68,7 +103,7 @@ function About() {
               whileHover={{ scale: 1.05, y: -4 }}
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
             >
-              <h2>10k+</h2>
+              <h2><Counter value="10" suffix="k+" /></h2>
               <p>Properties For Clients</p>
             </motion.div>
             <motion.div 
@@ -77,7 +112,7 @@ function About() {
               whileHover={{ scale: 1.05, y: -4 }}
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
             >
-              <h2>16+</h2>
+              <h2><Counter value="16" suffix="+" /></h2>
               <p>Years of Experience</p>
             </motion.div>
           </motion.div>
@@ -90,7 +125,7 @@ function About() {
           style={{ overflow: "hidden", borderRadius: "12px" }}
         >
           <motion.img 
-            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+            src={img5} 
             alt="House held in hands" 
             whileHover={{ scale: 1.04 }}
             transition={{ duration: 0.5 }}
@@ -99,7 +134,7 @@ function About() {
         </motion.div>
       </section>
 
-      <section className="values-section container section">
+      <section id="values" className="values-section container section">
         <motion.div 
           className="section-header"
           initial={{ opacity: 0, y: 20 }}
@@ -140,7 +175,7 @@ function About() {
         </motion.div>
       </section>
 
-      <section className="achievements-section container section">
+      <section id="achievements" className="achievements-section container section">
         <motion.div 
           className="section-header"
           initial={{ opacity: 0, y: 20 }}

@@ -1,4 +1,8 @@
 import { motion } from "framer-motion";
+import img2 from "../assets/images/img2.avif";
+import img3 from "../assets/images/img3.avif";
+import img4 from "../assets/images/img4.avif";
+import { img } from "framer-motion/client";
 
 function Properties({ title = "Featured Properties", showHeader = true }) {
   const properties = [
@@ -7,7 +11,7 @@ function Properties({ title = "Featured Properties", showHeader = true }) {
       title: "Seaside Serenity Villa",
       price: "$1,250,000",
       desc: "A stunning 4-bedroom, 3-bathroom villa in a peaceful suburban neighborhood. Features a modern kitchen, large backyard, and close proximity to top-rated schools.",
-      img: "https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      img: img2,
       beds: 4,
       baths: 3,
       type: "Villa"
@@ -17,7 +21,7 @@ function Properties({ title = "Featured Properties", showHeader = true }) {
       title: "Metropolitan Haven",
       price: "$650,000",
       desc: "A chic and fully-furnished 2-bedroom apartment with panoramic city views. Located in the heart of the city with access to major transport links.",
-      img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      img: img3,
       beds: 2,
       baths: 2,
       type: "Apartment"
@@ -27,7 +31,7 @@ function Properties({ title = "Featured Properties", showHeader = true }) {
       title: "Rustic Retreat Cottage",
       price: "$900,000",
       desc: "An elegant 3-bedroom, 2.5-bathroom townhouse in a gated community. Features a spacious living area and a private patio.",
-      img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      img: img4,
       beds: 3,
       baths: 2.5,
       type: "Townhouse"
@@ -70,7 +74,7 @@ function Properties({ title = "Featured Properties", showHeader = true }) {
   };
 
   return (
-    <div className={showHeader ? "properties-section container section" : "properties-grid"}>
+    <div id="properties-section" className={showHeader ? "properties-section container section" : "properties-grid"}>
       {showHeader && (
         <motion.div 
           className="section-header"
